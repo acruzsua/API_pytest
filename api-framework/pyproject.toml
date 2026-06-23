@@ -1,0 +1,32 @@
+[project]
+name = "restful-booker-api-framework"
+version = "0.1.0"
+description = "Portfolio-quality API test automation framework for Restful Booker"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "allure-pytest>=2.13.5",
+    "faker>=25.0.0",
+    "jsonschema>=4.22.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.2.1",
+    "pytest>=8.2.0",
+    "pytest-html>=4.1.1",
+    "pytest-rerunfailures>=14.0",
+    "pytest-xdist>=3.6.1",
+    "python-dotenv>=1.0.1",
+    "requests>=2.32.0",
+    "ruff>=0.4.8",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "SIM"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

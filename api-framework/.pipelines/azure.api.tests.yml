@@ -1,0 +1,45 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pr:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: "3.11"
+
+  - script: |
+      python -m pip install --upgrade pip
+      pip install .
+    workingDirectory: api-framework
+    displayName: Install dependencies
+
+  - script: ruff check .
+    workingDirectory: api-framework
+    displayName: Run ruff
+
+  - script: pytest --junitxml=reports/junit/api-tests.xml
+    workingDirectory: api-framework
+    displayName: Run pytest
+
+  - task: PublishTestResults@2
+    condition: always()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: api-framework/reports/junit/api-tests.xml
+      failTaskOnFailedTests: true
+
+  - task: PublishBuildArtifacts@1
+    condition: always()
+    inputs:
+      PathtoPublish: api-framework/reports
+      ArtifactName: api-test-reports
+
